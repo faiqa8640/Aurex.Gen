@@ -1,0 +1,253 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Aurex.gen Luxury Jewelry Brand Design System */
+
+/* Google Fonts for body & descriptions */
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400&family=Montserrat:wght@300;400;500;600;700&display=swap');
+
+/* Luxury Signature Font - Kugile */
+@font-face {
+  font-family: "Kugile";
+  src: url("./assets/fonts/Kugile_Demo.ttf") format("truetype");
+  font-weight: normal;
+  font-style: normal;
+}
+
+/* ------------------ BASE LAYER ------------------ */
+@layer base {
+  :root {
+    /* Brand Colors - Luxury Palette */
+    --background: 40 33% 92%; /* #ECDFCC - Soft cream */
+    --foreground: 80 15% 9%; /* #181C14 - Primary dark */
+
+    --card: 0 0% 100%;
+    --card-foreground: 80 15% 9%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 80 15% 9%;
+
+    --primary: 80 15% 9%; /* #181C14 */
+    --primary-foreground: 40 33% 92%;
+
+    --secondary: 60 4% 23%; /* #3C3D37 */
+    --secondary-foreground: 40 33% 92%;
+
+    --muted: 40 20% 85%;
+    --muted-foreground: 70 6% 40%; /* #697565 */
+
+    --accent: 70 6% 40%; /* #697565 */
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 40 20% 80%;
+    --input: 40 20% 85%;
+    --ring: 80 15% 9%;
+
+    --radius: 0.5rem;
+
+    /* Luxury brand specific tokens */
+    --gold: 43 74% 49%;
+    --gold-light: 43 74% 70%;
+    --gold-dark: 43 74% 35%;
+    --cream: 40 33% 92%;
+    --cream-light: 40 33% 96%;
+    --cream-dark: 40 25% 85%;
+    --charcoal: 80 15% 9%;
+    --charcoal-light: 60 4% 23%;
+    --olive: 70 6% 40%;
+    --olive-light: 70 6% 55%;
+
+    --sidebar-background: 0 0% 98%;
+    --sidebar-foreground: 240 5.3% 26.1%;
+    --sidebar-primary: 240 5.9% 10%;
+    --sidebar-primary-foreground: 0 0% 98%;
+    --sidebar-accent: 240 4.8% 95.9%;
+    --sidebar-accent-foreground: 240 5.9% 10%;
+    --sidebar-border: 220 13% 91%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+
+  .dark {
+    --background: 80 15% 9%;
+    --foreground: 40 33% 92%;
+
+    --card: 60 4% 15%;
+    --card-foreground: 40 33% 92%;
+
+    --popover: 60 4% 15%;
+    --popover-foreground: 40 33% 92%;
+
+    --primary: 40 33% 92%;
+    --primary-foreground: 80 15% 9%;
+
+    --secondary: 60 4% 23%;
+    --secondary-foreground: 40 33% 92%;
+
+    --muted: 60 4% 20%;
+    --muted-foreground: 40 20% 70%;
+
+    --accent: 70 6% 50%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 60 4% 25%;
+    --input: 60 4% 25%;
+    --ring: 40 33% 92%;
+
+    --sidebar-background: 240 5.9% 10%;
+    --sidebar-foreground: 240 4.8% 95.9%;
+    --sidebar-primary: 224.3 76.3% 48%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 240 3.7% 15.9%;
+    --sidebar-accent-foreground: 240 4.8% 95.9%;
+    --sidebar-border: 240 3.7% 15.9%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+}
+
+/* ------------------ GLOBAL STYLES ------------------ */
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  /* Body text - readable fonts */
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: 'Montserrat', sans-serif;
+  }
+
+  /* Headings - luxury font */
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Kugile', serif;
+  }
+
+  /* Brand name class - luxury font */
+  .brand-name {
+    font-family: 'Kugile', serif;
+  }
+
+  /* Prices - luxury font */
+  .price {
+    font-family: 'Kugile', serif;
+  }
+}
+
+/* ------------------ COMPONENTS ------------------ */
+@layer components {
+  .luxury-gradient {
+    background: linear-gradient(135deg, hsl(var(--primary)) 0%, hsl(var(--secondary)) 100%);
+  }
+
+  .gold-gradient {
+    background: linear-gradient(135deg, hsl(var(--gold-dark)) 0%, hsl(var(--gold)) 50%, hsl(var(--gold-light)) 100%);
+  }
+
+  .text-gold-gradient {
+    background: linear-gradient(135deg, hsl(var(--gold-dark)) 0%, hsl(var(--gold)) 50%, hsl(var(--gold-light)) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .hover-lift {
+    @apply transition-all duration-300 ease-out;
+  }
+
+  .hover-lift:hover {
+    @apply -translate-y-1 shadow-xl;
+  }
+
+  .image-zoom {
+    @apply overflow-hidden;
+  }
+
+  .image-zoom img {
+    @apply transition-transform duration-500 ease-out;
+  }
+
+  .image-zoom:hover img {
+    @apply scale-110;
+  }
+
+  .luxury-border {
+    @apply border border-border/50;
+  }
+
+  .luxury-shadow {
+    box-shadow: 0 4px 20px -2px rgba(24, 28, 20, 0.08), 0 2px 8px -2px rgba(24, 28, 20, 0.04);
+  }
+
+  .luxury-shadow-lg {
+    box-shadow: 0 10px 40px -4px rgba(24, 28, 20, 0.12), 0 4px 16px -4px rgba(24, 28, 20, 0.08);
+  }
+}
+
+/* ------------------ UTILITIES ------------------ */
+@layer utilities {
+  .animate-fade-in {
+    animation: fadeIn 0.6s ease-out forwards;
+  }
+
+  .animate-fade-in-up {
+    animation: fadeInUp 0.6s ease-out forwards;
+  }
+
+  .animate-fade-in-down {
+    animation: fadeInDown 0.6s ease-out forwards;
+  }
+
+  .animate-scale-in {
+    animation: scaleIn 0.4s ease-out forwards;
+  }
+
+  .animate-slide-in-left {
+    animation: slideInLeft 0.5s ease-out forwards;
+  }
+
+  .animate-slide-in-right {
+    animation: slideInRight 0.5s ease-out forwards;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  @keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes fadeInDown {
+    from { opacity: 0; transform: translateY(-20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes scaleIn {
+    from { opacity: 0; transform: scale(0.95); }
+    to { opacity: 1; transform: scale(1); }
+  }
+
+  @keyframes slideInLeft {
+    from { opacity: 0; transform: translateX(-20px); }
+    to { opacity: 1; transform: translateX(0); }
+  }
+
+  @keyframes slideInRight {
+    from { opacity: 0; transform: translateX(20px); }
+    to { opacity: 1; transform: translateX(0); }
+  }
+
+  .delay-100 { animation-delay: 100ms; }
+  .delay-200 { animation-delay: 200ms; }
+  .delay-300 { animation-delay: 300ms; }
+  .delay-400 { animation-delay: 400ms; }
+  .delay-500 { animation-delay: 500ms; }
+}
